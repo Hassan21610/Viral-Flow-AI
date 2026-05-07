@@ -4,7 +4,7 @@ ViralFlow AI is an AI-ready SaaS MVP that helps creators repurpose one video, po
 
 The app supports OpenAI generation when API billing and quota are available. It also includes a free local demo generator, so the product can still be tested and presented without paid AI usage.
 
-Live Demo: Coming soon  
+Live Demo: https://viralflow-ai-seven.vercel.app  
 GitHub: Coming soon
 
 ## Features
