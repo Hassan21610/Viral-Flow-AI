@@ -1,67 +1,106 @@
+<div align="center">
+
 # ViralFlow AI
 
-ViralFlow AI is an AI-ready SaaS MVP that helps creators repurpose one video, podcast, transcript, or set of notes into platform-ready content for LinkedIn, X/Twitter, TikTok/Reels, newsletters, and blog posts.
+### AI-ready content repurposing SaaS for creators, founders, and marketers.
 
-The app supports OpenAI generation when API billing and quota are available. It also includes a free local demo generator, so the product can still be tested and presented without paid AI usage.
+ViralFlow AI helps users turn one video, podcast, transcript, or set of notes into platform-ready drafts for LinkedIn, X/Twitter, TikTok/Reels, newsletters, and blog posts.
 
-Live Demo: https://viralflow-ai-seven.vercel.app  
-GitHub: https://github.com/Hassan21610/Viral-Flow-AI
+[Live Demo](https://viralflow-ai-seven.vercel.app) · [Repository](https://github.com/Hassan21610/Viral-Flow-AI)
 
-## Features
+![Next.js](https://img.shields.io/badge/Next.js-App%20Router-black?style=for-the-badge&logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Clerk](https://img.shields.io/badge/Auth-Clerk-6C47FF?style=for-the-badge)
+![Supabase](https://img.shields.io/badge/Database-Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
 
-- Clerk authentication with protected dashboard routes
-- Supabase-backed project storage
-- AI generation with free local fallback/demo generation
-- Platform-specific outputs for LinkedIn, X/Twitter, TikTok/Reels, newsletters, and blogs
-- Brand voice and generation settings
-- Project creation from transcripts, notes, or source URLs
-- Project detail workspace and output editor
-- Save, copy, delete, and export generated outputs
-- Single-output regeneration
-- Output version history and restore flow
-- Project rename and delete
-- Export full projects or individual outputs as `.txt` and `.md`
-- Responsive dark SaaS dashboard UI
+</div>
+
+## Overview
+
+ViralFlow AI is a full-stack SaaS MVP designed as a polished portfolio project. It provides an authenticated creator dashboard where users can create repurposing projects, generate platform-specific content drafts, edit and version outputs, manage brand voice preferences, and export finished content.
+
+OpenAI generation is supported when API billing and quota are available. If OpenAI is missing or quota fails, the app uses a free local demo generator so the product remains testable and presentation-ready.
+
+This project does not yet extract YouTube transcripts or transcribe uploaded files. Users currently paste transcripts, notes, summaries, or source URLs.
+
+## Live Links
+
+| Resource | Link |
+| --- | --- |
+| Live app | https://viralflow-ai-seven.vercel.app |
+| GitHub repo | https://github.com/Hassan21610/Viral-Flow-AI |
+| Deployment guide | [DEPLOYMENT.md](./DEPLOYMENT.md) |
+| Portfolio summary | [PORTFOLIO_SUMMARY.md](./PORTFOLIO_SUMMARY.md) |
+
+## Core Features
+
+| Area | What it does |
+| --- | --- |
+| Authentication | Clerk sign up, sign in, protected dashboard routes, and user profile controls |
+| Dashboard | Creator operating system with project stats, recent projects, and quick actions |
+| Project creation | Create projects from transcript text, notes, summaries, or source URLs |
+| AI generation | OpenAI-ready generation with free local fallback/demo mode |
+| Platform outputs | Generate drafts for LinkedIn, X/Twitter, TikTok/Reels, newsletters, and blogs |
+| Brand voice | Save tone, audience, length, CTA, emoji, and hashtag preferences |
+| Editor | Edit, save, copy, delete, regenerate, and export generated outputs |
+| Version history | Store previous versions and restore older output drafts |
+| Project management | Rename projects, update status, and delete projects |
+| Export | Copy all outputs or download full projects and individual outputs as `.txt` or `.md` |
+| Responsive UI | Premium dark SaaS interface optimized for mobile, tablet, and desktop |
 
 ## Tech Stack
 
-- Next.js App Router
-- TypeScript
-- Tailwind CSS
-- Clerk
-- Supabase
-- OpenAI SDK
-- Vercel
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js App Router |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Authentication | Clerk |
+| Database | Supabase Postgres |
+| AI | OpenAI SDK with local fallback generator |
+| Deployment | Vercel |
+
+## Product Flow
+
+1. User signs up or signs in with Clerk.
+2. User opens the protected dashboard.
+3. User creates a new content project.
+4. User adds transcript text, notes, a summary, or a source URL.
+5. User selects target platforms.
+6. ViralFlow AI generates drafts through OpenAI or the local fallback generator.
+7. User edits, saves, regenerates, copies, versions, and exports content.
 
 ## Screenshots
 
-### Landing Page
-![Landing Page](./public/screenshots/landing.png)
+Screenshots are intentionally prepared as repo placeholders so the README can be updated after capturing the live app.
 
-### Dashboard
-![Dashboard](./public/screenshots/dashboard.png)
+Save final screenshots here:
 
-### Create Content
-![Create Content](./public/screenshots/create.png)
+| View | File |
+| --- | --- |
+| Landing page hero | `public/screenshots/landing.png` |
+| Dashboard overview | `public/screenshots/dashboard.png` |
+| Create content page | `public/screenshots/create.png` |
+| Project editor | `public/screenshots/editor.png` |
+| Brand voice settings | `public/screenshots/settings.png` |
 
-### Project Editor
-![Project Editor](./public/screenshots/editor.png)
+## Database
 
-### Settings
-![Settings](./public/screenshots/settings.png)
+Run [`supabase/schema.sql`](./supabase/schema.sql) in the Supabase SQL Editor.
 
-## How It Works
+The MVP uses these tables:
 
-1. User signs in with Clerk.
-2. User creates a repurposing project.
-3. User adds a transcript, notes, summary, or source URL.
-4. User selects the target content platforms.
-5. ViralFlow AI generates drafts through OpenAI or the free local fallback generator.
-6. User edits, saves, regenerates, versions, copies, and exports the outputs.
+- `projects`
+- `generated_outputs`
+- `output_versions`
+- `user_generation_settings`
+
+The app uses Clerk for authentication and scopes server-side Supabase queries by Clerk `user_id`.
 
 ## Environment Variables
 
-Create a `.env.local` file with:
+Create `.env.local`:
 
 ```env
 # Clerk authentication
@@ -86,29 +125,16 @@ OPENAI_API_KEY=
 VIRALFLOW_AI_DEMO_MODE=false
 ```
 
-Clerk variables are required for authentication. Supabase variables are required for database functionality. `OPENAI_API_KEY` is optional because the free fallback generator works without paid AI usage.
+Clerk and Supabase variables are required for the full SaaS flow. `OPENAI_API_KEY` is optional because fallback generation works without paid AI usage.
 
-## Database Setup
-
-Run the SQL inside [`supabase/schema.sql`](./supabase/schema.sql) in the Supabase SQL Editor.
-
-Tables used:
-
-- `projects`
-- `generated_outputs`
-- `output_versions`
-- `user_generation_settings`
-
-The app uses Clerk for authentication and scopes server-side Supabase queries by Clerk `user_id`.
-
-## Local Setup
+## Local Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Validation commands:
+Quality checks:
 
 ```bash
 npm run lint
@@ -121,9 +147,9 @@ npm run build
 - YouTube transcript extraction is not implemented yet.
 - File/audio transcription is not implemented yet.
 - Scheduling to social platforms is not implemented yet.
-- Payments/subscriptions are not implemented yet.
+- Payments and subscriptions are not implemented yet.
 - Real AI generation requires OpenAI API billing/quota.
-- Free fallback generation is template-based.
+- Free fallback generation is deterministic and template-based.
 
 ## Future Improvements
 
@@ -131,9 +157,9 @@ npm run build
 - File/audio transcription
 - Buffer scheduling
 - Team workspaces
-- Analytics
+- Analytics dashboard
 - Stripe subscriptions
-- More AI provider options
+- Additional AI provider options
 
 ## Author
 
