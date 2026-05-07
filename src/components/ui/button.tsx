@@ -22,7 +22,7 @@ export function buttonClasses({
   };
 
   return cn(
-    "inline-flex h-12 items-center justify-center rounded-2xl px-5 text-sm font-semibold transition duration-300 focus:outline-none focus:ring-2 focus:ring-pink-400/60 focus:ring-offset-2 focus:ring-offset-[#050510]",
+    "inline-flex h-12 max-w-full items-center justify-center rounded-2xl px-5 text-sm font-semibold transition duration-300 focus:outline-none focus:ring-2 focus:ring-pink-400/60 focus:ring-offset-2 focus:ring-offset-[#050510]",
     "disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100 disabled:hover:brightness-100",
     variants[variant],
     className,

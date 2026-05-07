@@ -218,13 +218,13 @@ export default function Home() {
       <Navbar />
 
       <main>
-        <section className="relative mx-auto max-w-7xl px-6 pb-20 pt-28 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div>
+        <section className="relative mx-auto max-w-7xl overflow-hidden px-6 pb-20 pt-24 sm:pt-28 lg:px-8">
+          <div className="grid min-w-0 items-center gap-12 lg:grid-cols-2">
+            <div className="min-w-0">
               <div className="w-fit rounded-full border border-fuchsia-300/20 bg-fuchsia-300/10 px-4 py-2 text-sm font-semibold text-fuchsia-100">
                 AI Content Repurposing OS
               </div>
-              <h1 className="mt-6 max-w-2xl text-5xl font-bold tracking-tight text-white md:text-6xl lg:text-7xl">
+              <h1 className="mt-6 max-w-2xl break-words text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
                 Turn one video into a week of{" "}
                 <span className="bg-gradient-to-r from-violet-300 via-fuchsia-300 to-orange-200 bg-clip-text text-transparent">
                   platform-ready content
@@ -234,7 +234,7 @@ export default function Home() {
                 Paste a YouTube link, upload a podcast, or drop a video file. ViralFlow AI turns it into LinkedIn posts,
                 X threads, TikTok scripts, newsletters, and blog articles in minutes.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex max-w-full flex-col gap-3 sm:flex-row">
                 <AuthStartButton className="w-full sm:w-auto">
                   Start Creating
                 </AuthStartButton>

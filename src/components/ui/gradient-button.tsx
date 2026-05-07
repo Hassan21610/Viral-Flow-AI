@@ -9,7 +9,7 @@ export function GradientButton({
   ...props
 }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
   return (
-    <Link className={buttonClasses({ className })} href={href} {...props}>
+    <Link className={buttonClasses({ className: `min-w-0 ${className ?? ""}` })} href={href} {...props}>
       {children}
     </Link>
   );
