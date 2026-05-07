@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050510;
+  --foreground: #f8fbff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  min-width: 0;
+}
+
+::selection {
+  background: rgba(236, 72, 153, 0.35);
+  color: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.dark-editor-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(236, 72, 153, 0.45) rgba(255, 255, 255, 0.06);
+}
+
+.dark-editor-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.dark-editor-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.055);
+  border-radius: 999px;
+}
+
+.dark-editor-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #22d3ee, #d946ef, #fb923c);
+  border: 2px solid #080816;
+  border-radius: 999px;
+}
+
+.dark-editor-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #67e8f9, #f0abfc, #fdba74);
+}
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) rotate(8deg) scale(1.04);
+  }
+}
+
+@keyframes progress-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-aurora {
+  animation: aurora-drift 12s ease-in-out infinite;
+}
+
+.animate-progress {
+  animation: progress-shimmer 2.8s linear infinite;
+  background-size: 200% 100%;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease both;
+}
+
+.noise-texture {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+.cl-rootBox,
+.cl-cardBox,
+.cl-card {
+  width: 100%;
+}
+
+.cl-card {
+  background: rgba(8, 8, 22, 0.94) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.42) !important;
+  color: #f8fafc !important;
+}
+
+.cl-rootBox *,
+.cl-modalContent *,
+.cl-card *,
+.cl-userButtonPopoverCard *,
+.cl-userProfile-root * {
+  color: #f8fafc !important;
+}
+
+.cl-rootBox svg,
+.cl-modalContent svg,
+.cl-card svg,
+.cl-userButtonPopoverCard svg,
+.cl-userProfile-root svg {
+  color: currentColor !important;
+}
+
+.cl-modalContent,
+.cl-modalContent .cl-card,
+.cl-userButtonPopoverCard,
+.cl-userProfile-root,
+.cl-userProfile-root .cl-card,
+.cl-profilePage,
+.cl-pageScrollBox,
+.cl-scrollBox,
+.cl-menuList {
+  background: #080816 !important;
+  color: #f8fafc !important;
+}
+
+.cl-headerTitle,
+.cl-headerSubtitle,
+.cl-formFieldLabel,
+.cl-dividerText,
+.cl-footerActionText,
+.cl-identityPreviewText,
+.cl-identityPreviewEditButton,
+.cl-formFieldAction,
+.cl-alternativeMethodsBlockButton,
+.cl-formResendCodeLink,
+.cl-backLink,
+.cl-userPreviewMainIdentifier,
+.cl-userPreviewSecondaryIdentifier,
+.cl-userButtonPopoverActionButtonText,
+.cl-userButtonPopoverActionButtonIcon,
+.cl-userButtonPopoverFooter,
+.cl-userButtonPopoverFooterText,
+.cl-navbarButton,
+.cl-navbarButtonIcon,
+.cl-navbarButtonText,
+.cl-profileSectionTitle,
+.cl-profileSectionPrimaryButton,
+.cl-profileSectionContent,
+.cl-profileSectionItem,
+.cl-profileSectionItemList,
+.cl-profileSectionItemLabel,
+.cl-profileSectionItemValue,
+.cl-profileSectionItemText,
+.cl-breadcrumbsItem,
+.cl-breadcrumbsItemDivider,
+.cl-pageTitle,
+.cl-pageSubtitle,
+.cl-menuItem,
+.cl-menuItemText,
+.cl-menuButton,
+.cl-accordionTriggerButton,
+.cl-accordionTriggerButtonText,
+.cl-accordionContent,
+.cl-formHeaderTitle,
+.cl-formHeaderSubtitle,
+.cl-formFieldHintText,
+.cl-formFieldErrorText,
+.cl-alertText,
+.cl-badge,
+.cl-dividerLine {
+  color: #ffffff !important;
+}
+
+.cl-headerSubtitle,
+.cl-dividerText,
+.cl-footerActionText,
+.cl-identityPreviewText,
+.cl-userPreviewSecondaryIdentifier,
+.cl-profileSectionItemValue,
+.cl-pageSubtitle,
+.cl-formHeaderSubtitle,
+.cl-formFieldHintText,
+.cl-userButtonPopoverFooterText {
+  color: #94a3b8 !important;
+}
+
+.cl-footerActionLink,
+.cl-formFieldAction,
+.cl-backLink {
+  color: #f0abfc !important;
+}
+
+.cl-socialButtonsBlockButton,
+.cl-alternativeMethodsBlockButton,
+.cl-userButtonPopoverActionButton,
+.cl-navbarButton,
+.cl-profileSectionItem,
+.cl-menuItem,
+.cl-menuButton,
+.cl-accordionTriggerButton {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  border-radius: 16px !important;
+}
+
+.cl-userButtonPopoverActionButton:hover,
+.cl-navbarButton:hover,
+.cl-navbarButton[data-active="true"],
+.cl-menuItem:hover,
+.cl-menuButton:hover,
+.cl-accordionTriggerButton:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #ffffff !important;
+}
+
+.cl-socialButtonsBlockButtonText,
+.cl-alternativeMethodsBlockButton,
+.cl-providerIcon__github,
+.cl-providerIcon__google {
+  color: #ffffff !important;
+}
+
+.cl-formFieldInput,
+.cl-input {
+  background: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #0f172a !important;
+  border-radius: 8px !important;
+}
+
+.cl-formFieldInput *,
+.cl-input * {
+  color: #0f172a !important;
+}
+
+.cl-formFieldInput::placeholder,
+.cl-input::placeholder {
+  color: #64748b !important;
+}
+
+.cl-formButtonPrimary {
+  background: linear-gradient(90deg, #8b5cf6, #d946ef, #fb923c) !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.cl-footer,
+.cl-footerPages,
+.cl-userButtonPopoverFooter {
+  background: transparent !important;
+}
+
+.cl-internal-b3fm6y,
+.cl-internal-1vbkfwh,
+.cl-internal-1dauvpw,
+.cl-internal-1hp5nqm,
+.cl-internal-wkkub3,
+.cl-internal-1tpvhd8 {
+  color: #f8fafc !important;
+}
+
+.cl-internal-1dauvpw,
+.cl-internal-1hp5nqm {
+  color: #fb923c !important;
+}
+
+.cl-modalCloseButton {
+  color: #cbd5e1 !important;
+}
+
+.cl-modalCloseButton:hover {
+  color: #ffffff !important;
+}
